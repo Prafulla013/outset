@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F5F7F8;
+  --color-linen: #ECF0F2;
+  --color-line: #DDE3E8;
+  --color-ink: #17263F;
+  --color-brand: #237A80;
+  --color-brand-deep: #1A5A60;
+  --color-brand-soft: #E2F0F0;
+  --color-gold: #C8A24A;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --shadow-card: 0 1px 2px rgb(23 38 63 / 0.06), 0 6px 18px -10px rgb(23 38 63 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(23 38 63 / 0.06), 0 18px 36px -16px rgb(23 38 63 / 0.35);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(900px 520px at 6% -8%, rgb(35 122 128 / 0.18), transparent 62%),
+    radial-gradient(800px 480px at 100% 0%, rgb(200 162 74 / 0.16), transparent 60%),
+    radial-gradient(900px 600px at 80% 110%, rgb(23 38 63 / 0.12), transparent 62%),
+    var(--color-canvas);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(35 122 128 / 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(23 38 63 / 0.2) transparent;
+}
+
+@layer components {
+  .surface {
+    @apply rounded-xl border border-line bg-white shadow-card;
+  }
+
+  .glass {
+    @apply border border-white/70 bg-white/80 shadow-card backdrop-blur-md;
+  }
+
+  .input {
+    @apply h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink transition placeholder:text-ink/35 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
+  }
+
+  textarea.input {
+    @apply h-auto py-3 leading-relaxed;
+  }
+
+  select.input {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%2317263F' stroke-opacity='.55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-ink transition hover:bg-linen active:scale-[0.99] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-brand bg-brand text-white shadow-card hover:bg-brand-deep;
+  }
+
+  .btn-dark {
+    @apply border-ink bg-ink text-white hover:bg-ink/90;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink/65 transition hover:bg-linen hover:text-ink disabled:pointer-events-none disabled:opacity-30;
+  }
+
+  .field-label {
+    @apply mb-2 flex items-baseline justify-between text-xs font-semibold text-ink/65;
+  }
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 50%), var(--color-line) var(--fill, 50%));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand);
+  box-shadow: 0 2px 6px rgb(35 122 128 / 0.35);
+  transition: transform 120ms;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand);
+}
+
+.paper {
+  box-shadow: 0 1px 2px rgb(23 38 63 / 0.1), 0 28px 60px -24px rgb(23 38 63 / 0.45);
+}
+
+.desk {
+  background-color: #DDE6EA;
+  background-image:
+    radial-gradient(760px 460px at 50% 0%, rgb(255 255 255 / 0.7), transparent 70%),
+    radial-gradient(rgb(23 38 63 / 0.11) 1px, transparent 1px),
+    linear-gradient(135deg, #D3E3E8 0%, #E6E6DE 52%, #EFE3D2 100%);
+  background-size: auto, 22px 22px, auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
